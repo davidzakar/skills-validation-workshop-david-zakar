@@ -153,12 +153,20 @@ GOOGLE_CLOUD_LOCATION="us-central1"
 
 ---
 
-## Google Cloud Datastore Integration (Optional)
+## Google Cloud Vertex AI Search Datastore (Active & Provisioned)
 
-The agent runs completely out-of-the-box using the local RAG pipeline without requiring any cloud datastore provisioning. 
+The agent supports both local BM25/TF-IDF RAG and enterprise Google Cloud Vertex AI Search.
+The Vertex AI Search Datastore is fully provisioned, populated, and indexed in the GCP project:
 
-When you want to connect Google Cloud Vertex AI Search Datastore:
+- **GCP Project**: `qwiklabs-gcp-00-b37a31a66896`
+- **GCS Storage Bucket**: `gs://qwiklabs-gcp-00-b37a31a66896-dresden-faqs/faqs/` (20 FAQ markdown files)
+- **Datastore ID**: `dresden-faqs-datastore`
+- **Full Resource Path**: `projects/qwiklabs-gcp-00-b37a31a66896/locations/global/collections/default_collection/dataStores/dresden-faqs-datastore`
+- **ADK Tool**: `DiscoveryEngineSearchTool` (auto-bound in `app/agent.py`)
 
+When `VERTEX_SEARCH_DATASTORE_ID` is present in `.env`, the agent dynamically queries the live Vertex AI Search Datastore for canonical lore and automatically falls back to local RAG if offline.
+
+### Provisioning Another Datastore (If needed)
 1. **Upload the FAQs to a Google Cloud Storage bucket**:
    ```bash
    python scripts/upload_faqs_to_gcs.py --bucket "gs://your-dresden-faqs-bucket"
@@ -173,9 +181,8 @@ When you want to connect Google Cloud Vertex AI Search Datastore:
 
 3. **Configure your `.env`**:
    ```bash
-   VERTEX_SEARCH_DATASTORE_ID="dresden-faqs-datastore"
+   VERTEX_SEARCH_DATASTORE_ID="projects/your-gcp-project-id/locations/global/collections/default_collection/dataStores/dresden-faqs-datastore"
    ```
-   When `VERTEX_SEARCH_DATASTORE_ID` is present, the agent automatically initializes and binds ADK's `DiscoveryEngineSearchTool`.
 
 ---
 

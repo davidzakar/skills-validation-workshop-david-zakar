@@ -97,8 +97,8 @@ def test_agent_structure_and_subagents():
     assert "search_dresden_live_web" in tool_names
 
     # Verify canon agent tools
-    canon_tool_names = [t.__name__ for t in canon_lore_agent.tools]
-    assert "search_dresden_faqs" in canon_tool_names
+    canon_tool_names = [getattr(t, "__name__", getattr(t, "name", type(t).__name__)) for t in canon_lore_agent.tools]
+    assert any("search_dresden_faqs" in n or "DiscoveryEngine" in n for n in canon_tool_names)
 
     # Verify live search agent tools
     live_tool_classes = [getattr(t, "__name__", type(t).__name__) for t in live_search_agent.tools]
