@@ -1,0 +1,27 @@
+# Environments and local files
+.env
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+
+# OS and IDE files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Credentials and secrets
+*.pem
+*-key.json
+credentials*.json
+*.key
+application_default_credentials.json
+
+# Build & test caches
+.pytest_cache/
+.coverage
+htmlcov/
+dist/
+build/
+*.egg-info/
