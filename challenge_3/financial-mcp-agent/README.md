@@ -170,6 +170,47 @@ if __name__ == "__main__":
 
 ---
 
+## Local Testing Options
+
+You can test the agent locally using any of the following methods:
+
+### Option 1: ADK Web UI (Browser Playground)
+Start the built-in ADK Web UI server:
+```bash
+cd challenge_3/financial-mcp-agent
+.venv/bin/adk web app --port 8000
+```
+Open **http://127.0.0.1:8000** in your browser to interact with the agent in a visual chat interface with real-time tool execution logs.
+
+### Option 2: Interactive Terminal Chat
+Run the included interactive multi-turn chat script with built-in query shortcuts:
+```bash
+cd challenge_3/financial-mcp-agent
+.venv/bin/python scripts/chat.py
+```
+
+### Option 3: ADK CLI Interactive Mode
+Launch an interactive CLI session with `adk run`:
+```bash
+cd challenge_3/financial-mcp-agent
+.venv/bin/adk run app
+```
+
+### Option 4: Single Query CLI
+Test individual questions directly from the command line:
+```bash
+# Test Remote Yahoo Finance MCP
+.venv/bin/adk run app "What is the stock symbol for Alphabet and what is its current stock price?"
+
+# Test Custom Financial Advisory MCP
+.venv/bin/adk run app "What is the 2026 contribution limit for a 401(k) for someone aged 35?"
+
+# Test Multi-Domain Routing
+.venv/bin/adk run app "What is the current price of Microsoft (MSFT), and if I invest $1,000 monthly in tech stocks at an 8% return for 20 years, what will my DCA balance be?"
+```
+
+---
+
 ## Security & Secrets Management
 - No API keys or credentials are hardcoded or checked into source control.
 - All secrets, environment settings, and local caches are ignored via [.gitignore](file:///Users/david.zakar/dev%20sprint%20labs/challenge_3/financial-mcp-agent/.gitignore).
