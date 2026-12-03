@@ -1,0 +1,16 @@
+name: 'customer-service-eval'
+acli_version: '1.8.0'
+agent_directory: 'app'
+region: 'global'
+base_template: 'adk'
+generated_at: '2026-12-03T20:00:00.000000+00:00'
+language: 'python'
+framework: 'google-adk'
+create_params:
+  root_agent_name: 'customer_service_agent'
+  deployment_target: 'none'
+  session_type: 'in_memory'
+  cicd_runner: 'skip'
+  is_a2a: true
+  agent_gateway: False
+  agent_guidance_filename: 'GEMINI.md'
