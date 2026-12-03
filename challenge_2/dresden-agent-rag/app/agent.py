@@ -26,6 +26,10 @@ from __future__ import annotations
 import os
 from typing import List
 
+from dotenv import load_dotenv
+
+load_dotenv()
+
 from google.adk.agents import Agent
 from google.adk.apps import App
 from google.adk.models import Gemini
@@ -78,6 +82,9 @@ Grounding Instructions:
 
 
 # 2. Specialized Sub-Agent for Live Information and Google Search
+# IMPORTANT: In Vertex AI, search tools cannot be combined with function declaration tools.
+# live_search_agent uses ONLY google_search with peer and parent transfers disabled to ensure
+# that Vertex AI receives an exclusively search-grounded request.
 live_search_agent = Agent(
     name="live_search_agent",
     model=Gemini(
@@ -93,13 +100,13 @@ Your mission is to find current, up-to-date information regarding Jim Butcher's 
 short story collections, and fandom announcements.
 
 Grounding Instructions:
-1. Use Google Search and web tools to find up-to-date facts about upcoming books (such as Twelve Months, Mirror Mirror, or the Big Apocalyptic Trilogy), author interviews, release dates, and community discussions.
+1. Use Google Search to find current facts about upcoming books (such as Twelve Months, Mirror Mirror, or the Big Apocalyptic Trilogy), author interviews, release dates, and community discussions.
 2. When answering about Twelve Months, note the release date, publisher (Ace/Orbit), and core plot elements (Harry's PTSD, the planned wedding with Lara Raith).
 3. If referencing fan-curated wiki articles from dresdenfiles.fandom.com or author posts, provide attribution.
 """,
-    tools=[google_search, search_dresden_live_web],
-    disallow_transfer_to_parent=False,
-    disallow_transfer_to_peers=False,
+    tools=[google_search],
+    disallow_transfer_to_parent=True,
+    disallow_transfer_to_peers=True,
 )
 
 

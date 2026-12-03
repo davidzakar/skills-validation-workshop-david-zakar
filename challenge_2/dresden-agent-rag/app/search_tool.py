@@ -46,7 +46,36 @@ def search_dresden_live_web(query: str) -> Dict[str, Any]:
     """
     cleaned_query = query.strip()
 
-    # Attempt live query to DuckDuckGo Instant Answer / HTML API
+    # 1. Attempt live Google Search grounding via Google GenAI SDK
+    try:
+        from google import genai
+        from google.genai import types as genai_types
+
+        client = genai.Client()
+        resp = client.models.generate_content(
+            model="gemini-2.5-flash",
+            contents=f"Search Google and dresdenfiles.fandom.com for: {cleaned_query}. Summarize the factual findings concisely.",
+            config=genai_types.GenerateContentConfig(
+                tools=[genai_types.Tool(google_search=genai_types.GoogleSearch())]
+            )
+        )
+        if resp.text:
+            web_queries = []
+            if resp.candidates and resp.candidates[0].grounding_metadata:
+                web_queries = resp.candidates[0].grounding_metadata.web_search_queries or []
+            return {
+                "status": "success",
+                "source": "google_search_grounding",
+                "domain": "dresdenfiles.fandom.com / web",
+                "query": cleaned_query,
+                "web_search_queries": web_queries,
+                "content": resp.text.strip(),
+                "results": [{"title": "Google Search Grounding", "content": resp.text.strip()}],
+            }
+    except Exception as e:
+        logger.debug("Google Search SDK grounding error: %s", e)
+
+    # 2. Attempt live query to DuckDuckGo Instant Answer / HTML API
     try:
         encoded = urllib.parse.quote_plus(f"site:dresdenfiles.fandom.com {cleaned_query}")
         url = f"https://api.duckduckgo.com/?q={encoded}&format=json&no_html=1&skip_disambig=1"
