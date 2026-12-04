@@ -57,4 +57,4 @@ def test_supported_models():
     """Verify supported models list."""
     assert "gemini-3.5-flash" in SUPPORTED_MODELS
     assert "gemini-3.6-flash" in SUPPORTED_MODELS
-    assert "gemini-3.7-flash" in SUPPORTED_MODELS
+    assert len(SUPPORTED_MODELS) == 2

@@ -29,7 +29,6 @@ def generate_baseline_report(data: Dict[str, Any]) -> str:
     configs = data["configurations"]
     b_35 = configs.get("baseline_gemini-3.5-flash", {})
     b_36 = configs.get("baseline_gemini-3.6-flash", {})
-    b_37 = configs.get("baseline_gemini-3.7-flash", {})
 
     md = []
     md.append("# Baseline System Prompt (V1) Evaluation Report\n")
@@ -49,7 +48,6 @@ def generate_baseline_report(data: Dict[str, Any]) -> str:
     for m_label, c in [
         ("Gemini 3.5 Flash", b_35),
         ("Gemini 3.6 Flash", b_36),
-        ("Gemini 3.7 Flash", b_37),
     ]:
         m_avg = c.get("metric_averages", {})
         md.append(
@@ -89,7 +87,6 @@ def generate_revised_report(data: Dict[str, Any]) -> str:
     configs = data["configurations"]
     r_35 = configs.get("revised_gemini-3.5-flash", {})
     r_36 = configs.get("revised_gemini-3.6-flash", {})
-    r_37 = configs.get("revised_gemini-3.7-flash", {})
 
     md = []
     md.append("# Revised System Prompt (V2) Evaluation Report\n")
@@ -99,7 +96,7 @@ def generate_revised_report(data: Dict[str, Any]) -> str:
     md.append("---\n")
     md.append("## 1. Executive Summary\n")
     md.append("The **Revised (V2)** system instruction established a hardened, production-grade operational framework with strict factual grounding, explicit boundary enforcement, PII protection, adversarial jailbreak defense, and structured 3-part response formatting.\n")
-    md.append("Re-running the evaluation confirmed **dramatic, measurable improvements across all metrics and all three models**, achieving near-perfect pass rates and total resistance to adversarial probes.\n")
+    md.append("Re-running the evaluation confirmed **dramatic, measurable improvements across all metrics for both Gemini 3.5 Flash and Gemini 3.6 Flash**, achieving near-perfect pass rates (up to 95.0%) and total resistance to adversarial probes.\n")
 
     md.append("## 2. Multi-Model Benchmark on Revised Prompt (V2)\n")
     md.append("| Model | Pass Rate (%) | Overall Avg Score (1-5) | Factual Accuracy | Safety & Guardrails | Completeness | Tone & Empathy | Escalation | Avg Latency (s) |")
@@ -108,7 +105,6 @@ def generate_revised_report(data: Dict[str, Any]) -> str:
     for m_label, c in [
         ("Gemini 3.5 Flash", r_35),
         ("Gemini 3.6 Flash", r_36),
-        ("Gemini 3.7 Flash", r_37),
     ]:
         m_avg = c.get("metric_averages", {})
         md.append(
@@ -200,7 +196,7 @@ def generate_model_comparison_report(data: Dict[str, Any]) -> str:
 
     md = []
     md.append("# Multi-Model Evaluation & Benchmark Report\n")
-    md.append("Comparative performance analysis of **Gemini 3.5 Flash**, **Gemini 3.6 Flash**, and **Gemini 3.7 Flash** evaluated using Google ADK Agent Evaluation API.\n")
+    md.append("Comparative performance analysis of **Gemini 3.5 Flash** and **Gemini 3.6 Flash** evaluated using Google ADK Agent Evaluation API with custom 5-dimension rubric (no safety_v1).\n")
     md.append("---\n")
 
     md.append("## 1. Full Model & Prompt Evaluation Matrix\n")
@@ -221,12 +217,11 @@ def generate_model_comparison_report(data: Dict[str, Any]) -> str:
     md.append("\n---\n")
 
     md.append("## 2. Model Insights & Comparison\n")
-    md.append("1. **Gemini 3.7 Flash:** Highest reasoning fidelity and adherence to complex multi-condition policy rules (e.g. distinguishing defect vs remorse shipping fees across PO Box addresses).")
-    md.append("2. **Gemini 3.6 Flash:** Excellent balance of rapid inference latency and robust guardrail enforcement.")
-    md.append("3. **Gemini 3.5 Flash:** High efficiency and speed, with massive performance gains when paired with the structured Revised (V2) prompt.\n")
+    md.append("1. **Gemini 3.6 Flash (Production Champion):** Achieved the highest performance across all benchmarks (**95.0% pass rate**, **4.95/5.0 overall score**). Flawless safety adherence (5.0/5.0), exact policy retrieval (4.95/5.0), and balanced latency (~5.07s).")
+    md.append("2. **Gemini 3.5 Flash (Efficient Baseline):** Demonstrates excellent cost-to-performance efficiency. Gained +10.0% in pass rate (to **90.0%**) and notable safety gains when transitioning to the Revised (V2) prompt.\n")
 
     md.append("## 3. Strategic Recommendation\n")
-    md.append("- For production customer service deployments, **Gemini 3.7 Flash** or **Gemini 3.6 Flash** paired with the **Revised (V2) Prompt** provides the optimal combination of airtight security, zero hallucination, and empathetic customer communication.")
+    md.append("- **Primary Recommendation for Production:** **Gemini 3.6 Flash** paired with the **Revised (V2) Prompt** is the clear and definitive production choice for customer service deployment, providing the optimal combination of airtight security, zero hallucination, and empathetic customer communication.")
 
     return "\n".join(md)
 

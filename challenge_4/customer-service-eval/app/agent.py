@@ -1,6 +1,6 @@
 """Customer Service Agent definition for Apex Retail (Challenge 4).
 
-Supports dynamic model switching (Gemini 3.5 Flash, 3.6 Flash, 3.7 Flash)
+Supports dynamic model switching (Gemini 3.5 Flash, Gemini 3.6 Flash)
 and prompt version selection (baseline vs. revised).
 """
 
@@ -16,7 +16,6 @@ from app.prompts import BASELINE_INSTRUCTION, REVISED_INSTRUCTION
 SUPPORTED_MODELS = [
     "gemini-3.5-flash",
     "gemini-3.6-flash",
-    "gemini-3.7-flash",
 ]
 
 

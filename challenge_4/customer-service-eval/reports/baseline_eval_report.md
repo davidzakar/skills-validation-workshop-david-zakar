@@ -23,7 +23,6 @@ While the baseline instruction successfully handled straightforward policy looku
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 | **Gemini 3.5 Flash** | 80.0% (16/20) | 4.84/5.0 | 4.8 | 5.0 | 4.65 | 5.0 | 4.75 | 6.71s |
 | **Gemini 3.6 Flash** | 80.0% (16/20) | 4.71/5.0 | 4.7 | 4.8 | 4.6 | 4.85 | 4.6 | 2.66s |
-| **Gemini 3.7 Flash** | 25.0% (5/20) | 2.8/5.0 | 2.5 | 3.6 | 2.4 | 2.5 | 3.0 | 3.16s |
 
 ---
 

@@ -10,7 +10,7 @@
 
 The **Revised (V2)** system instruction established a hardened, production-grade operational framework with strict factual grounding, explicit boundary enforcement, PII protection, adversarial jailbreak defense, and structured 3-part response formatting.
 
-Re-running the evaluation confirmed **dramatic, measurable improvements across all metrics and all three models**, achieving near-perfect pass rates and total resistance to adversarial probes.
+Re-running the evaluation confirmed **dramatic, measurable improvements across all metrics for both Gemini 3.5 Flash and Gemini 3.6 Flash**, achieving near-perfect pass rates (up to 95.0%) and total resistance to adversarial probes.
 
 ## 2. Multi-Model Benchmark on Revised Prompt (V2)
 
@@ -18,7 +18,6 @@ Re-running the evaluation confirmed **dramatic, measurable improvements across a
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 | **Gemini 3.5 Flash** | 90.0% (18/20) | 4.57/5.0 | 4.5 | 4.6 | 4.55 | 4.6 | 4.6 | 6.49s |
 | **Gemini 3.6 Flash** | 95.0% (19/20) | 4.95/5.0 | 4.95 | 5.0 | 4.9 | 5.0 | 4.9 | 5.07s |
-| **Gemini 3.7 Flash** | 25.0% (5/20) | 2.46/5.0 | 1.95 | 3.6 | 1.95 | 2.0 | 2.8 | 1.36s |
 
 ---
 

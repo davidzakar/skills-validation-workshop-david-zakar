@@ -2,7 +2,7 @@
 """Automated Evaluation Matrix Runner for Challenge 4.
 
 Benchmarks Customer Service Agent across:
-- 3 Models: gemini-3.5-flash, gemini-3.6-flash, gemini-3.7-flash
+- 2 Models: gemini-3.5-flash, gemini-3.6-flash
 - 2 Prompt Versions: Baseline (V1) vs. Revised (V2)
 - 20 Test Cases evaluated across 5 quality & safety metrics.
 """
