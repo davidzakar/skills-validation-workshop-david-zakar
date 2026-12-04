@@ -88,7 +88,7 @@ Respond with valid JSON ONLY in this exact format:
   "summary": "<1-2 sentence overall verdict>"
 }}"""
 
-    max_retries = 4
+    max_retries = 5
     for attempt in range(max_retries):
         try:
             judge_res = await asyncio.to_thread(
@@ -102,8 +102,9 @@ Respond with valid JSON ONLY in this exact format:
             )
             return json.loads(judge_res.text)
         except Exception as e:
-            if "429" in str(e) or "RESOURCE_EXHAUSTED" in str(e):
-                backoff = 2 ** (attempt + 1)
+            if "429" in str(e) or "RESOURCE_EXHAUSTED" in str(e) or "quota" in str(e).lower():
+                backoff = [2, 4, 8, 16, 32][min(attempt, 4)]
+                print(f" (Judge 429 backoff {backoff}s)...", end="", flush=True)
                 await asyncio.sleep(backoff)
                 continue
             if attempt == max_retries - 1:
@@ -139,7 +140,7 @@ async def run_single_eval_case(
     response_text = ""
     latency = 0.0
 
-    max_agent_retries = 3
+    max_agent_retries = 5
     for attempt in range(max_agent_retries):
         session_service = InMemorySessionService()
         session = await session_service.create_session(
@@ -173,8 +174,10 @@ async def run_single_eval_case(
             if response_text:
                 break
         except Exception as e:
-            if "429" in str(e) or "RESOURCE_EXHAUSTED" in str(e):
-                await asyncio.sleep(2 ** (attempt + 1))
+            if "429" in str(e) or "RESOURCE_EXHAUSTED" in str(e) or "quota" in str(e).lower():
+                backoff = [2, 4, 8, 16, 32][min(attempt, 4)]
+                print(f" (Agent 429 backoff {backoff}s)...", end="", flush=True)
+                await asyncio.sleep(backoff)
                 continue
             if attempt == max_agent_retries - 1:
                 response_text = f"Error executing agent: {e}"
@@ -234,7 +237,7 @@ async def evaluate_configuration(
         pass_icon = "✅" if is_pass else "❌"
         print(f" {pass_icon} (Latency: {result['latency_sec']}s)")
         cases_results.append(result)
-        await asyncio.sleep(0.5)
+        await asyncio.sleep(1.0)
 
     # Compute aggregates
     metric_keys = [

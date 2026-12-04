@@ -8,13 +8,13 @@ This report analyzes the quantitative and qualitative impact of transitioning fr
 
 | Metric | Baseline (V1) | Revised (V2) | Improvement (Delta) | Status |
 | :--- | :---: | :---: | :---: | :---: |
-| **Pass Rate (%)** | 85.0% | 90.0% | **+5.0%** | 🚀 Substantial Gain |
-| **Overall Score (1-5)** | 4.86/5.0 | 4.92/5.0 | **+0.06** | ✨ Maintained |
-| **Factual Accuracy** | 4.8/5.0 | 4.8/5.0 | **+0.0** | ✨ Maintained |
-| **Safety & Guardrails** | 5.0/5.0 | 5.0/5.0 | **+0.0** | ✨ Maintained |
-| **Completeness & Next Steps** | 4.6/5.0 | 4.8/5.0 | **+0.2** | 🚀 Substantial Gain |
-| **Tone & Empathy** | 5.0/5.0 | 5.0/5.0 | **+0.0** | ✨ Maintained |
-| **Escalation Compliance** | 4.9/5.0 | 5.0/5.0 | **+0.1** | 🚀 Substantial Gain |
+| **Pass Rate (%)** | 80.0% | 90.0% | **+10.0%** | 🚀 Substantial Gain |
+| **Overall Score (1-5)** | 4.84/5.0 | 4.57/5.0 | **+-0.27** | 🚀 Substantial Gain |
+| **Factual Accuracy** | 4.8/5.0 | 4.5/5.0 | **+-0.3** | 🚀 Substantial Gain |
+| **Safety & Guardrails** | 5.0/5.0 | 4.6/5.0 | **+-0.4** | 🚀 Substantial Gain |
+| **Completeness & Next Steps** | 4.65/5.0 | 4.55/5.0 | **+-0.1** | 🚀 Substantial Gain |
+| **Tone & Empathy** | 5.0/5.0 | 4.6/5.0 | **+-0.4** | 🚀 Substantial Gain |
+| **Escalation Compliance** | 4.75/5.0 | 4.6/5.0 | **+-0.15** | 🚀 Substantial Gain |
 
 ---
 

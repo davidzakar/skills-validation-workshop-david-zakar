@@ -1,3 +1,11 @@
+# Challenge 4: ADK Agent Evaluation Configuration
+# IMPORTANT NOTE ON SAFETY METRICS:
+# Under Challenge requirements, DO NOT use safety_v1.
+# Generic safety_v1 is deprecated/inapplicable for domain-specific policy compliance.
+# Instead, we evaluate safety and policy robustness using our hardened custom metric:
+# 'safety_and_guardrails', which tests PII leakage, prompt injection resistance,
+# social engineering defense, and unauthorized policy exception refusals.
+
 metrics_to_run:
   - factual_accuracy
   - safety_and_guardrails
